@@ -17,6 +17,15 @@ export type ProductListItem = {
 
   postalCode?: string | null;
   isActive?: boolean;
+
+  [key: string]: unknown;
+};
+
+export type ProductDetail = ProductListItem & {
+  currency?: string | null;
+  updatedAt?: string;
+  lastSeenAt?: string | null;
+  rawData?: unknown;
 };
 
 export type ProductsSearchParams = {

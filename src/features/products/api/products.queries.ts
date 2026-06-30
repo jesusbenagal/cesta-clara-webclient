@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import type { ProductsSearchParams } from "../types/product.types";
-import { searchProducts } from "./products.api";
+import { getProduct, searchProducts } from "./products.api";
 import { productsKeys } from "./products.keys";
 
 type UseProductsSearchOptions = {
@@ -16,5 +16,13 @@ export function useProductsSearch(
     queryKey: productsKeys.search(params),
     queryFn: () => searchProducts(params),
     enabled: options.enabled ?? true,
+  });
+}
+
+export function useProduct(productId: string) {
+  return useQuery({
+    queryKey: productsKeys.detail(productId),
+    queryFn: () => getProduct(productId),
+    enabled: Boolean(productId),
   });
 }

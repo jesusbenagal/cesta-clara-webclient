@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ShoppingListDetailPage } from "@/features/shopping-lists/pages/shopping-list-detail-page";
 import { ShoppingListsPage } from "@/features/shopping-lists/pages/shopping-lists-page";
 import { ProductsPage } from "@/features/products/pages/products-page";
+import { ProductDetailPage } from "@/features/products/pages/product-detail-page";
 
 import { AppShell } from "../shell/app-shell";
 
@@ -51,6 +52,8 @@ export function AppRoutes() {
         />
 
         <Route path="/products" element={<ProductsPage />} />
+
+        <Route path="/products/:id" element={<ProductDetailPage />} />
 
         <Route
           path="/categories"

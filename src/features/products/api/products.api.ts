@@ -1,6 +1,7 @@
 import { apiClient } from "@/shared/api/api-client";
 
 import type {
+  ProductDetail,
   ProductListItem,
   ProductsSearchParams,
   ProductsSearchResult,
@@ -81,4 +82,8 @@ export async function searchProducts(params: ProductsSearchParams) {
   const response = await apiClient<RawProductsResponse>(`/products?${query}`);
 
   return normalizeProductsResponse(response, params);
+}
+
+export function getProduct(productId: string) {
+  return apiClient<ProductDetail>(`/products/${productId}`);
 }
