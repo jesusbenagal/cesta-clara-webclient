@@ -73,6 +73,12 @@ export type CreateShoppingListPayload = {
   postalCode?: string;
 };
 
+export type AddShoppingListItemPayload = {
+  productId: string;
+  quantity?: number;
+  notes?: string;
+};
+
 export type UpdateShoppingListItemPayload = {
   checked?: boolean;
   quantity?: number;

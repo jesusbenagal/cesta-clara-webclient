@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type {
+  AddShoppingListItemPayload,
   CreateShoppingListPayload,
   UpdateShoppingListItemPayload,
 } from "../types/shopping-list.types";
 import {
+  addShoppingListItem,
   clearCheckedShoppingListItems,
   createShoppingList,
   deleteShoppingListItem,
@@ -40,6 +42,25 @@ export function useCreateShoppingList() {
       await queryClient.invalidateQueries({
         queryKey: shoppingListsKeys.lists(),
       });
+    },
+  });
+}
+
+export function useAddShoppingListItem(shoppingListId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: AddShoppingListItemPayload) =>
+      addShoppingListItem(shoppingListId, payload),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: shoppingListsKeys.detail(shoppingListId),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: shoppingListsKeys.lists(),
+        }),
+      ]);
     },
   });
 }

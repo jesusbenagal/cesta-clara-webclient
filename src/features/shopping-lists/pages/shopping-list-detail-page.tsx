@@ -18,6 +18,7 @@ import {
   useShoppingList,
   useUpdateShoppingListItem,
 } from "../api/shopping-lists.queries";
+import { AddProductToShoppingListDialog } from "../components/add-product-to-shopping-list-dialog";
 import { ShoppingListItemRow } from "../components/shopping-list-item-row";
 import { ShoppingListTotalsCard } from "../components/shopping-list-totals-card";
 import type { ShoppingListItem } from "../types/shopping-list.types";
@@ -41,7 +42,13 @@ function ShoppingListDetailSkeleton() {
   );
 }
 
-function EmptyShoppingListItems() {
+function EmptyShoppingListItems({
+  shoppingListId,
+  postalCode,
+}: {
+  shoppingListId: string;
+  postalCode?: string | null;
+}) {
   return (
     <Card className="rounded-3xl border-dashed shadow-sm">
       <CardContent className="flex flex-col items-center justify-center px-6 py-14 text-center">
@@ -54,9 +61,15 @@ function EmptyShoppingListItems() {
         </h2>
 
         <p className="mt-2 max-w-md text-sm text-muted-foreground">
-          En la siguiente fase añadiremos el buscador para meter productos
-          directamente desde aquí.
+          Añade productos del catálogo para empezar a preparar tu compra.
         </p>
+
+        <div className="mt-6">
+          <AddProductToShoppingListDialog
+            shoppingListId={shoppingListId}
+            postalCode={postalCode}
+          />
+        </div>
       </CardContent>
     </Card>
   );
@@ -209,6 +222,11 @@ export function ShoppingListDetailPage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
+            <AddProductToShoppingListDialog
+              shoppingListId={shoppingList.id}
+              postalCode={shoppingList.postalCode}
+            />
+
             <Button
               type="button"
               variant="outline"
@@ -236,7 +254,12 @@ export function ShoppingListDetailPage() {
 
       <ShoppingListTotalsCard items={shoppingList.items} />
 
-      {shoppingList.items.length === 0 ? <EmptyShoppingListItems /> : null}
+      {shoppingList.items.length === 0 ? (
+        <EmptyShoppingListItems
+          shoppingListId={shoppingList.id}
+          postalCode={shoppingList.postalCode}
+        />
+      ) : null}
 
       {pendingItems.length > 0 ? (
         <div className="space-y-3">

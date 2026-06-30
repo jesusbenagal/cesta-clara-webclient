@@ -1,6 +1,7 @@
 import { apiClient } from "@/shared/api/api-client";
 
 import type {
+  AddShoppingListItemPayload,
   ClearCheckedItemsResponse,
   CreateShoppingListPayload,
   RefreshShoppingListPricesResponse,
@@ -23,6 +24,19 @@ export function createShoppingList(payload: CreateShoppingListPayload) {
     method: "POST",
     body: payload,
   });
+}
+
+export function addShoppingListItem(
+  shoppingListId: string,
+  payload: AddShoppingListItemPayload,
+) {
+  return apiClient<ShoppingListItem>(
+    `/shopping-lists/${shoppingListId}/items`,
+    {
+      method: "POST",
+      body: payload,
+    },
+  );
 }
 
 export function updateShoppingListItem(
