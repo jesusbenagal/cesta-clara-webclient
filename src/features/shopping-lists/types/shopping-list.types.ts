@@ -73,6 +73,16 @@ export type CreateShoppingListPayload = {
   postalCode?: string;
 };
 
+export type UpdateShoppingListPayload = {
+  name?: string;
+  description?: string;
+};
+
+export type DuplicateShoppingListPayload = {
+  name?: string;
+  resetChecked?: boolean;
+};
+
 export type AddShoppingListItemPayload = {
   productId: string;
   quantity?: number;
@@ -100,4 +110,9 @@ export type ClearCheckedItemsResponse = {
     nameSnapshot: string;
   }[];
   list: ShoppingListDetail;
+};
+
+export type DeleteShoppingListResponse = {
+  deleted: boolean;
+  id: string;
 };

@@ -4,11 +4,14 @@ import type {
   AddShoppingListItemPayload,
   ClearCheckedItemsResponse,
   CreateShoppingListPayload,
+  DeleteShoppingListResponse,
+  DuplicateShoppingListPayload,
   RefreshShoppingListPricesResponse,
   ShoppingListDetail,
   ShoppingListItem,
   ShoppingListListItem,
   UpdateShoppingListItemPayload,
+  UpdateShoppingListPayload,
 } from "../types/shopping-list.types";
 
 export function getShoppingLists() {
@@ -24,6 +27,56 @@ export function createShoppingList(payload: CreateShoppingListPayload) {
     method: "POST",
     body: payload,
   });
+}
+
+export function updateShoppingList(
+  shoppingListId: string,
+  payload: UpdateShoppingListPayload,
+) {
+  return apiClient<ShoppingListDetail>(`/shopping-lists/${shoppingListId}`, {
+    method: "PATCH",
+    body: payload,
+  });
+}
+
+export function duplicateShoppingList(
+  shoppingListId: string,
+  payload: DuplicateShoppingListPayload = {},
+) {
+  return apiClient<ShoppingListDetail>(
+    `/shopping-lists/${shoppingListId}/duplicate`,
+    {
+      method: "POST",
+      body: payload,
+    },
+  );
+}
+
+export function archiveShoppingList(shoppingListId: string) {
+  return apiClient<ShoppingListDetail>(
+    `/shopping-lists/${shoppingListId}/archive`,
+    {
+      method: "POST",
+    },
+  );
+}
+
+export function restoreShoppingList(shoppingListId: string) {
+  return apiClient<ShoppingListDetail>(
+    `/shopping-lists/${shoppingListId}/restore`,
+    {
+      method: "POST",
+    },
+  );
+}
+
+export function deleteShoppingList(shoppingListId: string) {
+  return apiClient<DeleteShoppingListResponse>(
+    `/shopping-lists/${shoppingListId}`,
+    {
+      method: "DELETE",
+    },
+  );
 }
 
 export function addShoppingListItem(

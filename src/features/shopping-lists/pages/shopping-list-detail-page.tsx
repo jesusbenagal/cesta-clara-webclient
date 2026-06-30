@@ -21,6 +21,8 @@ import {
 import { AddProductToShoppingListDialog } from "../components/add-product-to-shopping-list-dialog";
 import { ShoppingListItemRow } from "../components/shopping-list-item-row";
 import { ShoppingListTotalsCard } from "../components/shopping-list-totals-card";
+import { EditShoppingListDialog } from "../components/edit-shopping-list-dialog";
+import { ShoppingListActionsMenu } from "../components/shopping-list-actions-menu";
 import type { ShoppingListItem } from "../types/shopping-list.types";
 
 function ShoppingListDetailSkeleton() {
@@ -227,6 +229,12 @@ export function ShoppingListDetailPage() {
               postalCode={shoppingList.postalCode}
             />
 
+            <EditShoppingListDialog
+              shoppingListId={shoppingList.id}
+              name={shoppingList.name}
+              description={shoppingList.description}
+            />
+
             <Button
               type="button"
               variant="outline"
@@ -248,6 +256,8 @@ export function ShoppingListDetailPage() {
               <CheckCheck className="h-4 w-4" />
               Limpiar comprados
             </Button>
+
+            <ShoppingListActionsMenu shoppingList={shoppingList} />
           </div>
         </div>
       </div>
