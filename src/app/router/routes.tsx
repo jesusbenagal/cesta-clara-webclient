@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from "react-router";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { ShoppingListDetailPage } from "@/features/shopping-lists/pages/shopping-list-detail-page";
+import { ShoppingListsPage } from "@/features/shopping-lists/pages/shopping-lists-page";
 
 import { AppShell } from "../shell/app-shell";
 
@@ -25,8 +27,8 @@ function PlaceholderPage({ title, description, badge }: PlaceholderPageProps) {
       <Card className="rounded-3xl shadow-sm">
         <CardContent className="p-6">
           <p className="text-sm text-muted-foreground">
-            Pantalla preparada. En la siguiente fase conectamos datos reales del
-            backend.
+            Pantalla preparada. En una fase posterior conectamos datos reales
+            del backend.
           </p>
         </CardContent>
       </Card>
@@ -40,15 +42,11 @@ export function AppRoutes() {
       <Route element={<AppShell />}>
         <Route index element={<Navigate to="/shopping-lists" replace />} />
 
+        <Route path="/shopping-lists" element={<ShoppingListsPage />} />
+
         <Route
-          path="/shopping-lists"
-          element={
-            <PlaceholderPage
-              badge="MVP"
-              title="Listas de la compra"
-              description="Crea, duplica y gestiona tus listas semanales."
-            />
-          }
+          path="/shopping-lists/:id"
+          element={<ShoppingListDetailPage />}
         />
 
         <Route
