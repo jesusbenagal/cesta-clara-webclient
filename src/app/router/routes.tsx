@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ShoppingListDetailPage } from "@/features/shopping-lists/pages/shopping-list-detail-page";
 import { ShoppingListsPage } from "@/features/shopping-lists/pages/shopping-lists-page";
+import { ProductsPage } from "@/features/products/pages/products-page";
 
 import { AppShell } from "../shell/app-shell";
 
@@ -49,16 +50,7 @@ export function AppRoutes() {
           element={<ShoppingListDetailPage />}
         />
 
-        <Route
-          path="/products"
-          element={
-            <PlaceholderPage
-              badge="Catálogo"
-              title="Buscar productos"
-              description="Encuentra productos sincronizados y añádelos a tus listas."
-            />
-          }
-        />
+        <Route path="/products" element={<ProductsPage />} />
 
         <Route
           path="/categories"

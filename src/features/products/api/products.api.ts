@@ -11,10 +11,17 @@ type RawProductsResponse =
   | {
       data?: ProductListItem[];
       items?: ProductListItem[];
+      products?: ProductListItem[];
       total?: number;
       page?: number;
       limit?: number;
       totalPages?: number;
+      pagination?: {
+        total?: number;
+        page?: number;
+        limit?: number;
+        totalPages?: number;
+      };
     };
 
 function buildProductsQuery(params: ProductsSearchParams) {
@@ -29,7 +36,7 @@ function buildProductsQuery(params: ProductsSearchParams) {
   }
 
   searchParams.set("page", String(params.page ?? 1));
-  searchParams.set("limit", String(params.limit ?? 12));
+  searchParams.set("limit", String(params.limit ?? 24));
 
   return searchParams.toString();
 }
@@ -38,28 +45,33 @@ function normalizeProductsResponse(
   response: RawProductsResponse,
   params: ProductsSearchParams,
 ): ProductsSearchResult {
-  const page = params.page ?? 1;
-  const limit = params.limit ?? 12;
+  const fallbackPage = params.page ?? 1;
+  const fallbackLimit = params.limit ?? 24;
 
   if (Array.isArray(response)) {
     return {
       data: response,
       total: response.length,
-      page,
-      limit,
+      page: fallbackPage,
+      limit: fallbackLimit,
       totalPages: 1,
     };
   }
 
-  const data = response.data ?? response.items ?? [];
-  const total = response.total ?? data.length;
+  const data = response.data ?? response.items ?? response.products ?? [];
+  const total = response.total ?? response.pagination?.total ?? data.length;
+  const page = response.page ?? response.pagination?.page ?? fallbackPage;
+  const limit = response.limit ?? response.pagination?.limit ?? fallbackLimit;
 
   return {
     data,
     total,
-    page: response.page ?? page,
-    limit: response.limit ?? limit,
-    totalPages: response.totalPages ?? Math.max(1, Math.ceil(total / limit)),
+    page,
+    limit,
+    totalPages:
+      response.totalPages ??
+      response.pagination?.totalPages ??
+      Math.max(1, Math.ceil(total / limit)),
   };
 }
 
