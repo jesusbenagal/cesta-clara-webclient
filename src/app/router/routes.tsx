@@ -6,6 +6,7 @@ import { ShoppingListDetailPage } from "@/features/shopping-lists/pages/shopping
 import { ShoppingListsPage } from "@/features/shopping-lists/pages/shopping-lists-page";
 import { ProductsPage } from "@/features/products/pages/products-page";
 import { ProductDetailPage } from "@/features/products/pages/product-detail-page";
+import { CategoriesPage } from "@/features/categories/pages/categories-page";
 
 import { AppShell } from "../shell/app-shell";
 
@@ -55,16 +56,7 @@ export function AppRoutes() {
 
         <Route path="/products/:id" element={<ProductDetailPage />} />
 
-        <Route
-          path="/categories"
-          element={
-            <PlaceholderPage
-              badge="Explorar"
-              title="Categorías"
-              description="Navega por el árbol de categorías del catálogo."
-            />
-          }
-        />
+        <Route path="/categories" element={<CategoriesPage />} />
 
         <Route
           path="/price-tracking"
