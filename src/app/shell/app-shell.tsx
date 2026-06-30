@@ -74,15 +74,15 @@ export function AppShell() {
         </div>
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-card/95 px-2 py-2 backdrop-blur lg:hidden">
-        <div className="grid grid-cols-4 gap-1">
+      <nav className="fixed inset-x-0 bottom-0 z-50 h-20 border-t bg-card px-2 py-2 backdrop-blur lg:hidden">
+        <div className="grid h-full grid-cols-4 gap-1">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
                 cn(
-                  "flex flex-col items-center gap-1 rounded-2xl px-2 py-2 text-xs font-medium text-muted-foreground transition",
+                  "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-xs font-medium text-muted-foreground transition",
                   isActive && "bg-secondary text-secondary-foreground",
                 )
               }

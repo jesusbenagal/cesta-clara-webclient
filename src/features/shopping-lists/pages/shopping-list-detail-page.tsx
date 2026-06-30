@@ -1,9 +1,4 @@
-import {
-  ArrowLeft,
-  CheckCheck,
-  RefreshCcw,
-  ShoppingBasket,
-} from "lucide-react";
+import { ArrowLeft, ShoppingBasket } from "lucide-react";
 import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 
@@ -12,17 +7,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import {
-  useClearCheckedShoppingListItems,
   useDeleteShoppingListItem,
-  useRefreshShoppingListPrices,
   useShoppingList,
   useUpdateShoppingListItem,
 } from "../api/shopping-lists.queries";
 import { AddProductToShoppingListDialog } from "../components/add-product-to-shopping-list-dialog";
+import { ShoppingListActionsMenu } from "../components/shopping-list-actions-menu";
 import { ShoppingListItemRow } from "../components/shopping-list-item-row";
 import { ShoppingListTotalsCard } from "../components/shopping-list-totals-card";
-import { EditShoppingListDialog } from "../components/edit-shopping-list-dialog";
-import { ShoppingListActionsMenu } from "../components/shopping-list-actions-menu";
 import type { ShoppingListItem } from "../types/shopping-list.types";
 
 function ShoppingListDetailSkeleton() {
@@ -84,15 +76,9 @@ export function ShoppingListDetailPage() {
   const shoppingListQuery = useShoppingList(shoppingListId);
   const updateItemMutation = useUpdateShoppingListItem(shoppingListId);
   const deleteItemMutation = useDeleteShoppingListItem(shoppingListId);
-  const refreshPricesMutation = useRefreshShoppingListPrices(shoppingListId);
-  const clearCheckedItemsMutation =
-    useClearCheckedShoppingListItems(shoppingListId);
 
   const isMutating =
-    updateItemMutation.isPending ||
-    deleteItemMutation.isPending ||
-    refreshPricesMutation.isPending ||
-    clearCheckedItemsMutation.isPending;
+    updateItemMutation.isPending || deleteItemMutation.isPending;
 
   async function handleToggleChecked(item: ShoppingListItem) {
     try {
@@ -136,36 +122,6 @@ export function ShoppingListDetailPage() {
     }
   }
 
-  async function handleRefreshPrices() {
-    try {
-      const result = await refreshPricesMutation.mutateAsync();
-
-      if (result.changedItems.length > 0) {
-        toast.success(
-          `Precios actualizados: ${result.changedItems.length} cambios`,
-        );
-      } else {
-        toast.success("Precios actualizados sin cambios");
-      }
-    } catch {
-      toast.error("No se pudieron refrescar los precios");
-    }
-  }
-
-  async function handleClearCheckedItems() {
-    try {
-      const result = await clearCheckedItemsMutation.mutateAsync();
-
-      if (result.deletedCount === 0) {
-        toast.info("No hay productos comprados para limpiar");
-      } else {
-        toast.success(`${result.deletedCount} productos eliminados`);
-      }
-    } catch {
-      toast.error("No se pudieron limpiar los productos comprados");
-    }
-  }
-
   if (shoppingListQuery.isLoading) {
     return <ShoppingListDetailSkeleton />;
   }
@@ -197,7 +153,7 @@ export function ShoppingListDetailPage() {
   const checkedItems = shoppingList.items.filter((item) => item.checked);
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-6 pb-44 sm:pb-0">
       <div className="flex flex-col gap-4">
         <Button asChild variant="ghost" className="w-fit rounded-2xl">
           <Link to="/shopping-lists">
@@ -223,39 +179,11 @@ export function ShoppingListDetailPage() {
             ) : null}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="hidden flex-wrap gap-2 sm:flex">
             <AddProductToShoppingListDialog
               shoppingListId={shoppingList.id}
               postalCode={shoppingList.postalCode}
             />
-
-            <EditShoppingListDialog
-              shoppingListId={shoppingList.id}
-              name={shoppingList.name}
-              description={shoppingList.description}
-            />
-
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-2xl"
-              disabled={isMutating}
-              onClick={handleRefreshPrices}
-            >
-              <RefreshCcw className="h-4 w-4" />
-              Refrescar precios
-            </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-2xl"
-              disabled={isMutating}
-              onClick={handleClearCheckedItems}
-            >
-              <CheckCheck className="h-4 w-4" />
-              Limpiar comprados
-            </Button>
 
             <ShoppingListActionsMenu shoppingList={shoppingList} />
           </div>
@@ -318,6 +246,19 @@ export function ShoppingListDetailPage() {
           </div>
         </div>
       ) : null}
+
+      <div className="fixed inset-x-0 bottom-20 z-40 border-y bg-card px-4 py-3 shadow-[0_-8px_24px_rgba(37,37,31,0.08)] sm:hidden">
+        <div className="mx-auto flex max-w-6xl gap-2">
+          <div className="flex-1 [&_button]:w-full">
+            <AddProductToShoppingListDialog
+              shoppingListId={shoppingList.id}
+              postalCode={shoppingList.postalCode}
+            />
+          </div>
+
+          <ShoppingListActionsMenu shoppingList={shoppingList} />
+        </div>
+      </div>
     </section>
   );
 }
