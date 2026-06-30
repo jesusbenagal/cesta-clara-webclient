@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
-import { Archive, ChevronRight, ListChecks, MapPin } from "lucide-react";
+import { Archive, ChevronRight, Euro, ListChecks, MapPin } from "lucide-react";
 import { Link } from "react-router";
 
 import { Badge } from "@/components/ui/badge";
@@ -29,13 +29,14 @@ export function ShoppingListCard({ shoppingList }: ShoppingListCardProps) {
   const priceDifference = getPriceDifference(shoppingList.summary);
 
   const isArchived = shoppingList.status === "archived";
+  const hasPriceDifference = priceDifference !== 0;
 
   return (
     <Link to={`/shopping-lists/${shoppingList.id}`} className="block h-full">
       <Card className="group h-full rounded-3xl shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
         <CardContent className="flex h-full flex-col p-5">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0 flex-1">
+          <div className="flex h-full items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-1 flex-col">
               <div className="mb-3 flex items-center gap-2">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
                   {isArchived ? (
@@ -100,9 +101,12 @@ export function ShoppingListCard({ shoppingList }: ShoppingListCardProps) {
                   {isArchived ? "Archivada" : "Activa"}
                 </Badge>
 
-                <Badge variant="outline">{formatMoney(totalPrice)}</Badge>
+                <Badge variant="outline" className="gap-1 bg-card">
+                  <Euro className="h-3 w-3" />
+                  Total {formatMoney(totalPrice)}
+                </Badge>
 
-                {priceDifference !== 0 ? (
+                {hasPriceDifference ? (
                   <Badge
                     variant="outline"
                     className={
@@ -111,7 +115,7 @@ export function ShoppingListCard({ shoppingList }: ShoppingListCardProps) {
                         : "border-success/30 text-success"
                     }
                   >
-                    {priceDifference > 0 ? "+" : ""}
+                    Dif. {priceDifference > 0 ? "+" : ""}
                     {formatMoney(priceDifference)}
                   </Badge>
                 ) : null}
