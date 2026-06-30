@@ -1,3 +1,58 @@
+export type PriceTrackingQueryParams = {
+  postalCode?: string;
+  days?: number;
+  limit?: number;
+};
+
+export type PriceChangeItem = {
+  productId: string;
+  externalId: string;
+  name: string;
+  displayName: string | null;
+  thumbnailUrl: string | null;
+  postalCode: string;
+
+  previousPriceCents: number;
+  currentPriceCents: number;
+  differenceCents: number;
+
+  previousPrice: number;
+  currentPrice: number;
+  difference: number;
+  differencePercent: number | null;
+
+  previousUnitPriceCents: number | null;
+  currentUnitPriceCents: number | null;
+
+  previousUnitPrice: number | null;
+  currentUnitPrice: number | null;
+
+  previousRecordedAt: string;
+  recordedAt: string;
+};
+
+export type PriceChangesResponse = {
+  postalCode: string;
+  days: number;
+  limit: number;
+  total: number;
+  data: PriceChangeItem[];
+};
+
+export type PriceTrackingSummaryResponse = {
+  postalCode: string;
+  days: number;
+  totalChanges: number;
+  totalIncreases: number;
+  totalDecreases: number;
+  totalDifferenceCents: number;
+  totalDifference: number;
+  totalAbsoluteDifferenceCents: number;
+  totalAbsoluteDifference: number;
+  biggestIncreases: PriceChangeItem[];
+  biggestDecreases: PriceChangeItem[];
+};
+
 export type ProductPriceTimelinePoint = {
   recordedAt: string;
   priceCents: number;
